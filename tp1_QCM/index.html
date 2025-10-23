@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="MonStyle.css">
+    <title>UN_QCM</title>
+</head>
+<body>
+    <h1> Un_QCM</h1>
+   
+    <div id="questions">
+        <div class="question" data-correct="rabat">
+        <p> 1-qu'elle est la capitale du maroc ?</p>
+        <input type="radio" name="q1"  value="paris">paris <br>
+        <input type="radio" name="q1"  value="casa">casa <br>
+        <input type="radio" name="q1"  value="rabat">rabat <br>
+        
+        </div>
+        
+        <div class="question" data-correct="javascript,python">
+        <p> 2-quels sont les langages de programmation ?</p>
+        <input type="checkbox" name="q2"  value="html">html <br>
+        <input type="checkbox" name="q2"  value="python">python <br>
+        <input type="checkbox" name="q2"  value="javascript">javascript <br>
+        </div>
+        
+        <div class="question" data-correct="pacifique">
+        <p>3-quel est le plus grand ocean ?</p>
+        <input type="radio" name="q3" value="atlantique">atlantique <br>
+        <input type="radio" name="q3" value="pacifique">pacifique <br>
+        <input type="radio" name="q3" value="indien">indien <br>
+        </div>
+         
+        <div class="question" data-correct="europe,asie">
+        <p>4-quels sont les continents ?</p>
+        <input type="checkbox" name="q4" value="europe">europe <br>
+        <input type="checkbox" name="q4" value="asie">asie <br>
+        <input type="checkbox" name="q4" value="oceanie">oceanie <br>
+        </div>
+        
+        <div class="question" data-correct="for,while">
+        <p>5-les types des boucles en java script ?</p>
+        <input type="checkbox" name="q5" value="for">for <br>
+        <input type="checkbox" name="q5" value="tableau">tableau <br>
+        <input type="checkbox" name="q5" value="while">while <br>
+        </div>
+    
+    </div>
+
+   <button onclick="initialiQCM()">Initialiser le QCM</button>
+   <button onclick="afficherCorrige()">Afficher Corrigé</button>
+   <button onclick="afficherResultat()">Afficher Résultat</button>
+   <button onclick="initialiserRep()">Initailiser les réponses</button>
+
+
+   <script>
+    // fonction pour montrer les questions
+    function initialiQCM(){
+        document.getElementById('questions').style.display='block'
+    }
+    // fonction pour initailiser les réponses 
+    function initialiserRep(){
+        const inputs = document.querySelectorAll('input[type ="radio"],input[type="checkbox"]');
+        inputs.forEach(input => input.checked = false);
+
+    }
+    // fonction pour montrer toutes les questions et reponses
+    function afficherCorrige(){
+        let text ='<h2> questions et réponses</h2>';
+        let qs = document.querySelectorAll('.question');
+        qs.forEach((q,i) =>{
+            let question =q.querySelector('p').textContent;
+            let correct = q.getAttribute('data-correct').split(',');
+            text += '<p><strong>'+ (i+1) + '.' + question + '<strong></p>';
+            let inputs =q.querySelectorAll('input');
+            inputs.forEach(inp =>{
+                let val = inp.value;
+                let style = correct.includes(val) ? 'color:green;text-decoration:inderline;':'';
+                text += '<p style= "' + style +'">' + val + '</p>';
+            });    
+        });
+        let win =window.open('','_blank');
+        win.document.write(text);
+    }
+    // Fonction pour montrer les resultats
+    function afficherResultat(){
+        let text='<h2>Résultats</h2>';
+        let qs= document.querySelectorAll('.question');
+        qs.forEach((q,i) =>{
+            let correct = q.getAttribute('data-correct').split(',').map(s => s.trim());
+            let selected = Array.from(q.querySelectorAll('input:checked')).map(inp => inp.value);
+            let ok = selected.length === correct.length && selected.every( s => correct.includes(s));
+            text += '<p>- question '+(i+1) +':'+(ok? 'correct' : 'incorrect') + '</p>';
+
+        });
+        let win = window.open('','_blank');
+        win.document.write(text);
+    }
+
+   </script>
+
+
+</body>
+</html>
